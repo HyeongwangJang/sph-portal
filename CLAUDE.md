@@ -64,25 +64,49 @@ pnpm format
 
 | Branch | Purpose |
 |--------|---------|
-| `main` | Production releases |
-| `develop` | Next release integration |
-| `feature/*` | New features |
-| `bugfix/*` | Bug fixes |
-| `release/*` | Release preparation |
-| `hotfix/*` | Urgent production fixes |
+| `main` | Production releases (tagged) |
+| `develop` | Integration branch — always the release base |
+| `feature/*` | New features (cut from `develop`) |
+| `bugfix/*` | Bug fixes (cut from `develop`) |
+| `hotfix/*` | Urgent production fixes (cut from `main`) |
 | `support/*` | Long-term support |
+
+> `release/*` branches are **not used** — releases are cut directly from `develop`.
 
 ### Versioning
 
 - Semantic versioning (`MAJOR.MINOR.PATCH`)
 - Version tag prefix: _(none — use plain `v1.0.0` format, e.g. `v1.2.3`)_
 
-### PR & Merge Rules
+### Merge Rules — Rebase & Squash
 
-- Always use **rebase & squash** when merging PRs
-- Feature branches cut from `develop`, merged back into `develop`
-- Hotfix branches cut from `main`, merged into both `main` and `develop`
-- Release branches cut from `develop`, merged into `main` and `develop`
+#### Feature / Bugfix → Develop
+1. Rebase the branch onto latest `develop` before merging:
+   ```bash
+   git fetch origin
+   git rebase develop
+   ```
+2. Squash merge into `develop`:
+   ```bash
+   git checkout develop
+   git merge --squash feature/<name>
+   git commit -m "feat: ..."
+   ```
+3. Delete the feature/bugfix branch after merge.
+
+#### Release (Develop → Main)
+Releases are cut **directly from `develop`** — no release branch required:
+```bash
+git checkout main
+git merge --squash develop
+git commit -m "release: vX.Y.Z — <summary>"
+git tag vX.Y.Z
+git checkout develop
+```
+
+#### Hotfix (Main → Main + Develop)
+1. Cut from `main`, fix, then squash merge back into `main` and tag.
+2. Squash merge the same fix into `develop` to keep them in sync.
 
 ---
 
@@ -124,6 +148,8 @@ sph-in-house-portal/
 - Run `pnpm install` before any task that touches dependencies
 - Do not commit directly to `main` or `develop` — always branch
 - Follow git flow branch naming strictly
-- When creating PRs, use squash merge strategy
+- Always **rebase onto develop** before merging a feature/bugfix branch
+- Use **squash merge** when integrating any branch into `develop` or `main`
+- Releases go **develop → main** directly — do not create `release/*` branches
 - TypeScript is mandatory — enforce strict types, avoid `any`
 - No backend calls — do not introduce fetch/axios patterns unless data source is confirmed
