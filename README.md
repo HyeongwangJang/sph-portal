@@ -109,3 +109,27 @@ pnpm build
 `dist/` 폴더를 사내 서버(Nginx 등)에서 정적 파일로 서빙하면 됩니다.
 
 링크 목록만 변경할 경우 `public/links.json`을 서버의 `dist/links.json`으로 교체하면 되며, 재빌드 및 재배포가 필요하지 않습니다.
+
+---
+
+## Changelog
+
+### v0.0.4 — 2026-04-15
+- README에 Changelog 섹션 추가
+- 릴리즈 시 Changelog 업데이트 규칙을 CLAUDE.md에 반영
+
+### v0.0.3 — 2026-04-15
+- Git Flow CLI(`git flow` 명령어) 사용 방식으로 브랜치 전략 전환
+- CLAUDE.md의 git 관련 섹션을 `git flow feature/release/hotfix start/finish` 기반으로 재작성
+
+### v0.0.2 — 2026-04-15
+- CLAUDE.md Git Flow 문서 교정: `release/*` 브랜치 제거, rebase & squash merge 방식 명시
+- GitHub 원격 저장소에 브랜치 및 태그 최초 푸시 (`git push origin main develop --tags`)
+
+### v0.0.1 — 2026-04-15
+- 프로젝트 초기 구성: Vite + React + TypeScript + TanStack Router
+- Tailwind CSS 스타일링, Inter 폰트, brand blue `#2563EB`
+- `public/links.json` 기반 런타임 링크 로딩 (재빌드 없이 데이터 교체 가능)
+- 컴포넌트: Header, CategoryPills, LinkCard, LinkList, LinkTypeIcon
+- `id` 자동 생성 (links.json에서 직접 입력 불필요)
+- README 링크 관리 가이드 포함
