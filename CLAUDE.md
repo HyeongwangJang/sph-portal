@@ -17,7 +17,7 @@ Internal equipment management portal for SPH. Built with a modern React stack, d
 | Framework | React + Vite |
 | Styling | Tailwind CSS |
 | UI Components | shadcn/ui (base-ui primitives) |
-| Node manager | pnpm |
+| Node manager | fnm |
 | Package manager | pnpm |
 
 ### Key Commands
