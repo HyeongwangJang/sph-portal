@@ -159,5 +159,6 @@ sph-in-house-portal/
 - Do not commit directly to `main` or `develop` — always use `git flow` commands
 - Use `git flow feature start/finish`, `git flow release start/finish`, `git flow hotfix start/finish`
 - Never merge branches manually — let `git flow finish` handle merges and tagging
+- **Always push to GitHub** after every `git flow finish`: `git push origin main develop --tags`
 - TypeScript is mandatory — enforce strict types, avoid `any`
 - No backend calls — do not introduce fetch/axios patterns unless data source is confirmed
