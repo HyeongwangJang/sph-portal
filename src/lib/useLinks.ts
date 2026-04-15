@@ -1,0 +1,55 @@
+import { useEffect, useState } from 'react'
+import type { LinksData, Link, LinkType } from './types'
+
+const KNOWN_TYPES = new Set<string>([
+  'webpage',
+  'drive',
+  'notion',
+  'github',
+  'slack',
+  'figma',
+  'youtube',
+  'docs',
+  'other',
+])
+
+function toKnownType(raw: string): LinkType {
+  return KNOWN_TYPES.has(raw) ? (raw as LinkType) : 'other'
+}
+
+interface UseLinksResult {
+  links: Link[]
+  categories: string[]
+  loading: boolean
+  error: string | null
+}
+
+export function useLinks(): UseLinksResult {
+  const [links, setLinks] = useState<Link[]>([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    fetch('/links.json')
+      .then((res) => {
+        if (!res.ok) throw new Error('링크 데이터를 불러오지 못했습니다.')
+        return res.json() as Promise<LinksData>
+      })
+      .then((data) => {
+        const normalized: Link[] = data.links.map((entry, index) => ({
+          ...entry,
+          id: `link-${index}`,
+          type: toKnownType(entry.type),
+        }))
+        setLinks(normalized)
+      })
+      .catch((err: unknown) => {
+        setError(err instanceof Error ? err.message : '알 수 없는 오류가 발생했습니다.')
+      })
+      .finally(() => setLoading(false))
+  }, [])
+
+  const categories = ['전체', ...Array.from(new Set(links.map((l) => l.category)))]
+
+  return { links, categories, loading, error }
+}
