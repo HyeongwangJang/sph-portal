@@ -7,6 +7,7 @@ export type LinkType =
   | 'figma'
   | 'youtube'
   | 'docs'
+  | 'monday'
   | 'other'
 
 /** Shape stored in public/links.json — no id required from the editor */

@@ -19,6 +19,14 @@ const SlackIcon = () => (
   </svg>
 )
 
+const MondayIcon = () => (
+  <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+    <circle cx="4" cy="12" r="4" fill="#FF3D57" />
+    <circle cx="12" cy="12" r="4" fill="#FFBA00" />
+    <circle cx="20" cy="12" r="4" fill="#00CA72" />
+  </svg>
+)
+
 const FigmaIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5 text-[#F24E1E]" aria-hidden="true">
     <path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.354-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.019 3.019 3.019h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 10.98c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117v-6.038H8.148zm4.587 0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49h-4.588V10.98zm4.588 7.509c1.665 0 3.019-1.355 3.019-3.019s-1.354-3.019-3.019-3.019h-3.117v6.038h3.117zm-4.588 2.001c0-2.476 2.014-4.49 4.49-4.49s4.49 2.014 4.49 4.49-2.014 4.49-4.49 4.49-4.49-2.014-4.49-4.49zm1.471 0c0 1.665 1.355 3.019 3.019 3.019s3.019-1.354 3.019-3.019-1.354-3.019-3.019-3.019-3.019 1.354-3.019 3.019z" />
@@ -49,6 +57,8 @@ export function LinkTypeIcon({ type }: Props) {
       return <Youtube className="h-5 w-5 text-[#FF0000]" aria-hidden="true" />
     case 'docs':
       return <FileText className="h-5 w-5 text-[#4285F4]" aria-hidden="true" />
+    case 'monday':
+      return <MondayIcon />
     default:
       return <Link className="h-5 w-5 text-slate-500" aria-hidden="true" />
   }
