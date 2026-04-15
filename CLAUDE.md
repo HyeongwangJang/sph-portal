@@ -15,10 +15,18 @@ Internal equipment management portal for SPH. Built with a modern React stack, d
 | Layer | Technology |
 |-------|-----------|
 | Framework | React + Vite |
+| Language | TypeScript (required — no plain JS) |
 | Styling | Tailwind CSS |
 | UI Components | shadcn/ui (base-ui primitives) |
+| Routing | TanStack Router |
+| State Management | React built-in only (no external library) |
 | Node manager | fnm |
 | Package manager | pnpm |
+| Linting / Formatting | ESLint + Prettier |
+
+> **No external state management library** (no Zustand, Jotai, Redux, etc.) — the app is small enough for React's built-in state.
+> **No TanStack Query** — there is no separate backend server.
+> **No authentication** — internal tool, no login flow.
 
 ### Key Commands
 
@@ -37,7 +45,18 @@ pnpm preview
 
 # Run linter
 pnpm lint
+
+# Format code
+pnpm format
 ```
+
+---
+
+## Architecture
+
+- **Frontend only** — no backend server. All data is managed client-side.
+- **Deployment**: build with `pnpm build` and serve the `dist/` folder on the in-house server (static file serving via Nginx or equivalent).
+- No environment-specific API URLs needed (no backend).
 
 ---
 
@@ -67,7 +86,7 @@ pnpm lint
 
 ---
 
-## Project Structure (to be defined)
+## Project Structure
 
 ```
 sph-in-house-portal/
@@ -76,11 +95,14 @@ sph-in-house-portal/
 │   ├── pages/          # Route-level page components
 │   ├── hooks/          # Custom React hooks
 │   ├── lib/            # Utilities and helpers
+│   ├── routes/         # TanStack Router route definitions
 │   └── main.tsx        # App entry point
 ├── public/
 ├── index.html
 ├── vite.config.ts
 ├── tailwind.config.ts
+├── eslint.config.js
+├── prettier.config.js
 └── package.json
 ```
 
@@ -88,11 +110,12 @@ sph-in-house-portal/
 
 ## Code Style
 
-- TypeScript preferred
+- TypeScript is **required** — do not write `.js` or `.jsx` files
 - Components: functional, with named exports
 - File naming: `PascalCase` for components, `camelCase` for utilities
 - Prefer shadcn/ui primitives; extend with Tailwind utility classes
 - Keep components small and composable
+- No external state management — use `useState`, `useReducer`, `useContext` only
 
 ---
 
@@ -102,3 +125,5 @@ sph-in-house-portal/
 - Do not commit directly to `main` or `develop` — always branch
 - Follow git flow branch naming strictly
 - When creating PRs, use squash merge strategy
+- TypeScript is mandatory — enforce strict types, avoid `any`
+- No backend calls — do not introduce fetch/axios patterns unless data source is confirmed
