@@ -31,19 +31,31 @@ export function useLinks(): UseLinksResult {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    fetch('/links.json')
-      .then((res) => {
-        if (!res.ok) throw new Error('링크 데이터를 불러오지 못했습니다.')
-        return res.json() as Promise<LinksData>
-      })
-      .then((data) => {
-        const normalized: Link[] = data.links.map((entry, index) => ({
-          ...entry,
-          id: `link-${index}`,
-          type: toKnownType(entry.type),
-        }))
-        setLinks(normalized)
-      })
+    const fetchLinks = async () => {
+      const candidates = ['/links.json', '/links.example.json']
+      let lastError: unknown = null
+
+      for (const url of candidates) {
+        const res = await fetch(url)
+        if (res.ok) {
+          const data = (await res.json()) as LinksData
+          const normalized: Link[] = data.links.map((entry, index) => ({
+            ...entry,
+            id: `link-${index}`,
+            type: toKnownType(entry.type),
+          }))
+          setLinks(normalized)
+          return
+        }
+        lastError = new Error(`${url} 로드 실패`)
+      }
+
+      setError(
+        lastError instanceof Error ? lastError.message : '링크 데이터를 불러오지 못했습니다.',
+      )
+    }
+
+    fetchLinks()
       .catch((err: unknown) => {
         setError(err instanceof Error ? err.message : '알 수 없는 오류가 발생했습니다.')
       })
