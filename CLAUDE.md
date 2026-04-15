@@ -78,35 +78,45 @@ pnpm format
 - Semantic versioning (`MAJOR.MINOR.PATCH`)
 - Version tag prefix: _(none — use plain `v1.0.0` format, e.g. `v1.2.3`)_
 
-### Merge Rules — Rebase & Squash
+### Git Flow CLI Commands
 
-#### Feature / Bugfix → Develop
-1. Rebase the branch onto latest `develop` before merging:
-   ```bash
-   git fetch origin
-   git rebase develop
-   ```
-2. Squash merge into `develop`:
-   ```bash
-   git checkout develop
-   git merge --squash feature/<name>
-   git commit -m "feat: ..."
-   ```
-3. Delete the feature/bugfix branch after merge.
+All branching operations use the `git flow` CLI. Do **not** create or merge branches manually.
+
+#### Feature / Bugfix
+
+```bash
+# Start
+git flow feature start <name>   # or: git flow bugfix start <name>
+
+# ... make commits ...
+
+# Finish (merges into develop, deletes branch)
+git flow feature finish <name>
+```
 
 #### Release (Develop → Main)
-Releases are cut **directly from `develop`** — no release branch required:
+
 ```bash
-git checkout main
-git merge --squash develop
-git commit -m "release: vX.Y.Z — <summary>"
-git tag vX.Y.Z
-git checkout develop
+# Start a release branch from develop
+git flow release start <version>   # e.g. git flow release start 1.2.3
+
+# ... bump versions, update changelog if needed ...
+
+# Finish (merges into main + develop, tags main)
+git flow release finish <version>
 ```
 
 #### Hotfix (Main → Main + Develop)
-1. Cut from `main`, fix, then squash merge back into `main` and tag.
-2. Squash merge the same fix into `develop` to keep them in sync.
+
+```bash
+# Start from main
+git flow hotfix start <version>
+
+# ... fix ...
+
+# Finish (merges into main + develop, tags main)
+git flow hotfix finish <version>
+```
 
 ---
 
@@ -146,10 +156,8 @@ sph-in-house-portal/
 ## Notes for Claude
 
 - Run `pnpm install` before any task that touches dependencies
-- Do not commit directly to `main` or `develop` — always branch
-- Follow git flow branch naming strictly
-- Always **rebase onto develop** before merging a feature/bugfix branch
-- Use **squash merge** when integrating any branch into `develop` or `main`
-- Releases go **develop → main** directly — do not create `release/*` branches
+- Do not commit directly to `main` or `develop` — always use `git flow` commands
+- Use `git flow feature start/finish`, `git flow release start/finish`, `git flow hotfix start/finish`
+- Never merge branches manually — let `git flow finish` handle merges and tagging
 - TypeScript is mandatory — enforce strict types, avoid `any`
 - No backend calls — do not introduce fetch/axios patterns unless data source is confirmed
