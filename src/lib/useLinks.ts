@@ -10,6 +10,7 @@ const KNOWN_TYPES = new Set<string>([
   'figma',
   'youtube',
   'docs',
+  'monday',
   'other',
 ])
 

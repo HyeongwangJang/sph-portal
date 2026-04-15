@@ -3,51 +3,23 @@
     {
       "title": "GitHub 조직",
       "description": "소스 코드 레포지토리 및 PR 관리",
-      "url": "#",
+      "url": "https://github.com/sphinfo",
       "type": "github",
       "category": "개발"
     },
     {
-      "title": "개발 위키",
-      "description": "온보딩, 아키텍처 문서, 가이드",
-      "url": "#",
-      "type": "webpage",
-      "category": "개발"
-    },
-    {
-      "title": "팀 Notion",
-      "description": "프로젝트 문서, 회의록, 스펙 정리",
-      "url": "#",
-      "type": "notion",
-      "category": "문서"
-    },
-    {
-      "title": "Google Drive",
-      "description": "공유 자료, 디자인 에셋, 스프레드시트",
-      "url": "#",
+      "title": "R&D 계정 정보",
+      "description": "R&D 계정 Google Sheet",
+      "url": "https://docs.google.com/spreadsheets/d/1yhJ1PWCs2C_raUlP1rEyj-lFyQEdbzE1yMK6FTcvfkA/edit?gid=0#gid=0",
       "type": "drive",
       "category": "문서"
     },
     {
-      "title": "업무 양식 모음",
-      "description": "결재서, 보고서 템플릿 등",
-      "url": "#",
-      "type": "docs",
-      "category": "문서"
-    },
-    {
-      "title": "Slack 워크스페이스",
-      "description": "팀 채널, DM, 알림 관리",
-      "url": "#",
-      "type": "slack",
-      "category": "커뮤니케이션"
-    },
-    {
-      "title": "Figma 팀 파일",
-      "description": "디자인 시스템, UI 컴포넌트, 목업",
-      "url": "#",
-      "type": "figma",
-      "category": "디자인"
+      "title": "법인 카드 정보",
+      "description": "법인 카드 정보 및 개인비용 청구 안내",
+      "url": "https://sphinfo.monday.com/boards/2210603768/pulses/2591711851",
+      "type": "monday",
+      "category": "기타"
     }
   ]
 }
