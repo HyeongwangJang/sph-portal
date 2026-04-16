@@ -10,23 +10,26 @@ export type LinkType =
   | 'monday'
   | 'other'
 
-/** Shape stored in public/links.json — no id required from the editor */
-export interface LinkEntry {
+/** Shape returned by the backend API */
+export interface Link {
+  id: number
   title: string
   description: string
   url: string
   /** One of the known types; unknown values fall back to "other" */
-  type: string
+  type: LinkType
   /** Free-form category label; drives the category pills dynamically */
+  category: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface CreateLinkInput {
+  title: string
+  description?: string
+  url: string
+  type?: string
   category: string
 }
 
-export interface LinksData {
-  links: LinkEntry[]
-}
-
-/** Internal runtime shape with a stable auto-generated key */
-export interface Link extends LinkEntry {
-  id: string
-  type: LinkType
-}
+export interface UpdateLinkInput extends Partial<CreateLinkInput> {}

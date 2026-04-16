@@ -1,11 +1,25 @@
 import { useState } from 'react'
+import { Plus } from 'lucide-react'
 import { useLinks } from '@/lib/useLinks'
+import type { Link } from '@/lib/types'
 import { CategoryPills } from '@/components/CategoryPills'
+import { LinkForm } from '@/components/LinkForm'
 import { LinkList } from '@/components/LinkList'
 
 export function Home() {
-  const { links, categories, loading, error } = useLinks()
+  const { links, categories, loading, error, createLink, updateLink, deleteLink } = useLinks()
   const [selectedCategory, setSelectedCategory] = useState('전체')
+  const [showCreate, setShowCreate] = useState(false)
+  const [editingLink, setEditingLink] = useState<Link | null>(null)
+
+  const handleDelete = async (id: number) => {
+    if (!window.confirm('이 링크를 삭제하시겠습니까?')) return
+    try {
+      await deleteLink(id)
+    } catch {
+      alert('삭제 중 오류가 발생했습니다.')
+    }
+  }
 
   return (
     <main className="mx-auto max-w-portal px-6 pb-16 pt-10">
@@ -37,8 +51,37 @@ export function Home() {
             selected={selectedCategory}
             onSelect={setSelectedCategory}
           />
-          <LinkList links={links} selectedCategory={selectedCategory} />
+          <LinkList
+            links={links}
+            selectedCategory={selectedCategory}
+            onEdit={setEditingLink}
+            onDelete={(id) => void handleDelete(id)}
+          />
         </>
+      )}
+
+      <button
+        type="button"
+        onClick={() => setShowCreate(true)}
+        className="fixed bottom-8 right-8 flex h-14 w-14 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg transition-all hover:bg-blue-700 hover:shadow-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2"
+        aria-label="링크 추가"
+      >
+        <Plus className="h-6 w-6" />
+      </button>
+
+      {showCreate && (
+        <LinkForm
+          onSubmit={createLink}
+          onClose={() => setShowCreate(false)}
+        />
+      )}
+
+      {editingLink && (
+        <LinkForm
+          initial={editingLink}
+          onSubmit={(input) => updateLink(editingLink.id, input)}
+          onClose={() => setEditingLink(null)}
+        />
       )}
     </main>
   )

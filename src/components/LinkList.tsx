@@ -4,9 +4,11 @@ import { LinkCard } from './LinkCard'
 interface Props {
   links: Link[]
   selectedCategory: string
+  onEdit: (link: Link) => void
+  onDelete: (id: number) => void
 }
 
-export function LinkList({ links, selectedCategory }: Props) {
+export function LinkList({ links, selectedCategory, onEdit, onDelete }: Props) {
   const filtered =
     selectedCategory === '전체' ? links : links.filter((l) => l.category === selectedCategory)
 
@@ -38,7 +40,7 @@ export function LinkList({ links, selectedCategory }: Props) {
           <ul className="flex flex-col gap-2.5">
             {items.map((link) => (
               <li key={link.id}>
-                <LinkCard link={link} />
+                <LinkCard link={link} onEdit={onEdit} onDelete={onDelete} />
               </li>
             ))}
           </ul>

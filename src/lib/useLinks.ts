@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
-import type { LinksData, Link, LinkType } from './types'
+import { useCallback, useEffect, useState } from 'react'
+import { linksApi } from './api'
+import type { CreateLinkInput, Link, LinkType, UpdateLinkInput } from './types'
 
 const KNOWN_TYPES = new Set<string>([
   'webpage',
@@ -18,11 +19,18 @@ function toKnownType(raw: string): LinkType {
   return KNOWN_TYPES.has(raw) ? (raw as LinkType) : 'other'
 }
 
+function normalizeLink(link: Link): Link {
+  return { ...link, type: toKnownType(link.type) }
+}
+
 interface UseLinksResult {
   links: Link[]
   categories: string[]
   loading: boolean
   error: string | null
+  createLink: (input: CreateLinkInput) => Promise<void>
+  updateLink: (id: number, input: UpdateLinkInput) => Promise<void>
+  deleteLink: (id: number) => Promise<void>
 }
 
 export function useLinks(): UseLinksResult {
@@ -31,38 +39,31 @@ export function useLinks(): UseLinksResult {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    const fetchLinks = async () => {
-      const candidates = ['/links.json', '/links.example.json']
-      let lastError: unknown = null
-
-      for (const url of candidates) {
-        const res = await fetch(url)
-        if (res.ok) {
-          const data = (await res.json()) as LinksData
-          const normalized: Link[] = data.links.map((entry, index) => ({
-            ...entry,
-            id: `link-${index}`,
-            type: toKnownType(entry.type),
-          }))
-          setLinks(normalized)
-          return
-        }
-        lastError = new Error(`${url} 로드 실패`)
-      }
-
-      setError(
-        lastError instanceof Error ? lastError.message : '링크 데이터를 불러오지 못했습니다.',
-      )
-    }
-
-    fetchLinks()
+    linksApi
+      .getAll()
+      .then((data) => setLinks(data.map(normalizeLink)))
       .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : '알 수 없는 오류가 발생했습니다.')
+        setError(err instanceof Error ? err.message : '링크 데이터를 불러오지 못했습니다.')
       })
       .finally(() => setLoading(false))
   }, [])
 
+  const createLink = useCallback(async (input: CreateLinkInput) => {
+    const created = await linksApi.create(input)
+    setLinks((prev) => [...prev, normalizeLink(created)])
+  }, [])
+
+  const updateLink = useCallback(async (id: number, input: UpdateLinkInput) => {
+    const updated = await linksApi.update(id, input)
+    setLinks((prev) => prev.map((l) => (l.id === id ? normalizeLink(updated) : l)))
+  }, [])
+
+  const deleteLink = useCallback(async (id: number) => {
+    await linksApi.remove(id)
+    setLinks((prev) => prev.filter((l) => l.id !== id))
+  }, [])
+
   const categories = ['전체', ...Array.from(new Set(links.map((l) => l.category)))]
 
-  return { links, categories, loading, error }
+  return { links, categories, loading, error, createLink, updateLink, deleteLink }
 }
