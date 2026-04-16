@@ -10,7 +10,6 @@ export type LinkType =
   | 'monday'
   | 'other'
 
-/** Shape returned by the backend API */
 export interface Link {
   id: number
   title: string
@@ -20,8 +19,6 @@ export interface Link {
   type: LinkType
   /** Free-form category label; drives the category pills dynamically */
   category: string
-  createdAt: string
-  updatedAt: string
 }
 
 export interface CreateLinkInput {
@@ -32,4 +29,4 @@ export interface CreateLinkInput {
   category: string
 }
 
-export interface UpdateLinkInput extends Partial<CreateLinkInput> {}
+export type UpdateLinkInput = Partial<CreateLinkInput>
