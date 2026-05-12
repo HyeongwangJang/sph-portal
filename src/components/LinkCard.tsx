@@ -31,16 +31,16 @@ export function LinkCard({ link, onEdit, onDelete }: Props) {
           )}
         </div>
 
-        <div className="flex-shrink-0 text-slate-400 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-600">
+        <div className="flex-shrink-0 text-slate-400 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-600 group-hover:opacity-0">
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </div>
       </a>
 
-      <div className="absolute right-2 top-2 flex gap-1 opacity-0 transition-opacity duration-150 group-hover:opacity-100">
+      <div className="absolute right-3 top-1/2 flex -translate-y-1/2 gap-1 opacity-0 transition-opacity duration-150 group-hover:opacity-100">
         <button
           type="button"
           onClick={() => onEdit(link)}
-          className="rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-blue-600"
+          className="rounded-md bg-white p-1.5 text-slate-400 shadow-sm ring-1 ring-slate-200 hover:bg-slate-50 hover:text-blue-600"
           aria-label={`${link.title} 수정`}
         >
           <Pencil className="h-3.5 w-3.5" />
@@ -48,7 +48,7 @@ export function LinkCard({ link, onEdit, onDelete }: Props) {
         <button
           type="button"
           onClick={() => onDelete(link.id)}
-          className="rounded-md p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+          className="rounded-md bg-white p-1.5 text-slate-400 shadow-sm ring-1 ring-slate-200 hover:bg-red-50 hover:text-red-600"
           aria-label={`${link.title} 삭제`}
         >
           <Trash2 className="h-3.5 w-3.5" />

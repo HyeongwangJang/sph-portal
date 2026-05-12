@@ -18,14 +18,15 @@ async function loadFromStaticFile(): Promise<Link[]> {
   const candidates = ['/links.json', '/links.example.json']
   for (const url of candidates) {
     const res = await fetch(url)
-    if (res.ok) {
-      const data = (await res.json()) as LinksData
-      return data.links.map((entry, index) => ({
-        ...entry,
-        id: index + 1,
-        type: entry.type as Link['type'],
-      }))
-    }
+    if (!res.ok) continue
+    const contentType = res.headers.get('content-type') ?? ''
+    if (!contentType.includes('application/json')) continue
+    const data = (await res.json()) as LinksData
+    return data.links.map((entry, index) => ({
+      ...entry,
+      id: index + 1,
+      type: entry.type as Link['type'],
+    }))
   }
   return []
 }

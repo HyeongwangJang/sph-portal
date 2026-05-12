@@ -14,9 +14,7 @@ export function LinkList({ links, selectedCategory, onEdit, onDelete }: Props) {
 
   if (filtered.length === 0) {
     return (
-      <p className="py-12 text-center text-sm text-slate-400">
-        해당 카테고리에 링크가 없습니다.
-      </p>
+      <p className="py-12 text-center text-sm text-slate-400">해당 카테고리에 링크가 없습니다.</p>
     )
   }
 
@@ -28,12 +26,12 @@ export function LinkList({ links, selectedCategory, onEdit, onDelete }: Props) {
   }, {})
 
   return (
-    <div className="space-y-1">
+    <div className="space-y-6">
       {Object.entries(grouped).map(([category, items]) => (
         <section key={category} aria-labelledby={`section-${category}`}>
           <p
             id={`section-${category}`}
-            className="mb-3 mt-7 text-xs font-semibold uppercase tracking-[0.07em] text-slate-400 first:mt-0"
+            className="mb-3 text-xs font-semibold uppercase tracking-[0.07em] text-slate-400"
           >
             {category}
           </p>
