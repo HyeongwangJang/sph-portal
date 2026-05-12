@@ -30,3 +30,21 @@ export interface CreateLinkInput {
 }
 
 export type UpdateLinkInput = Partial<CreateLinkInput>
+
+export interface FeedPost {
+  id: number
+  author: string
+  content: string
+  /** Optional URL attached to the post */
+  url?: string
+  /** ISO 8601 timestamp */
+  createdAt: string
+}
+
+export interface CreateFeedPostInput {
+  author: string
+  content: string
+  url?: string
+}
+
+export type UpdateFeedPostInput = Partial<CreateFeedPostInput>
