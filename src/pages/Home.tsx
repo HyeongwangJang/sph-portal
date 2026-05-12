@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Plus } from 'lucide-react'
+import { Plus, Search } from 'lucide-react'
 import { useLinks } from '@/lib/useLinks'
 import type { Link } from '@/lib/types'
 import { CategoryPills } from '@/components/CategoryPills'
@@ -9,6 +9,7 @@ import { LinkList } from '@/components/LinkList'
 export function Home() {
   const { links, categories, loading, error, createLink, updateLink, deleteLink } = useLinks()
   const [selectedCategory, setSelectedCategory] = useState('전체')
+  const [searchQuery, setSearchQuery] = useState('')
   const [showCreate, setShowCreate] = useState(false)
   const [editingLink, setEditingLink] = useState<Link | null>(null)
 
@@ -23,13 +24,24 @@ export function Home() {
 
   return (
     <main className="mx-auto max-w-portal px-6 pb-16 pt-10">
-      <div className="mb-10">
-        <h1 className="mb-2 text-[1.75rem] font-bold leading-tight tracking-[-0.03em] text-slate-900">
+      <div className="mb-8">
+        <h1 className="mb-4 text-[1.75rem] font-bold leading-tight tracking-[-0.03em] text-slate-900">
           사내 리소스 허브
         </h1>
-        <p className="text-[0.9375rem] text-slate-500">
-          팀에서 자주 사용하는 도구와 링크를 한곳에서 빠르게 접근하세요.
-        </p>
+        <div className="relative">
+          <Search
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="검색"
+            aria-label="링크 제목 검색"
+            className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-10 pr-3.5 text-[0.9375rem] text-slate-900 placeholder:text-slate-400 focus-visible:border-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/20"
+          />
+        </div>
       </div>
 
       {loading && (
@@ -54,6 +66,7 @@ export function Home() {
           <LinkList
             links={links}
             selectedCategory={selectedCategory}
+            searchQuery={searchQuery}
             onEdit={setEditingLink}
             onDelete={(id) => void handleDelete(id)}
           />
@@ -69,12 +82,7 @@ export function Home() {
         <Plus className="h-6 w-6" />
       </button>
 
-      {showCreate && (
-        <LinkForm
-          onSubmit={createLink}
-          onClose={() => setShowCreate(false)}
-        />
-      )}
+      {showCreate && <LinkForm onSubmit={createLink} onClose={() => setShowCreate(false)} />}
 
       {editingLink && (
         <LinkForm
